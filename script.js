@@ -3,6 +3,7 @@ const inputAmount = document.getElementById('amount');
 const inputExpense = document.getElementById('expense');
 const category = document.getElementById('category');
 const form = document.querySelector('form');
+const expenseList = document.querySelector("ul")
 
 
 inputAmount.oninput = function() { // OUVIR O EVENTO DE INPUT
@@ -50,7 +51,17 @@ function addExpenseToTable(newExpense) {
     const expenseItem = document.createElement('li');
     expenseItem.classList.add('expense');
 
-    
+
+    // CRIAR O ICONE DA CATEGORIA
+    const expenseIcon = document.querySelector("img")
+    expenseIcon.setAttribute("src", `img/${newExpense.category_id}.svg`)
+    expenseIcon.setAttribute("alt", expenseItem.category_name)
+
+    // COLOCAR O ICONE NA LI
+    expenseItem.append(expenseIcon)
+
+    // ADICIONAR NA LISTA UL
+    expenseList.append(expenseItem)
   } catch(e) {
     alert("Erro ao adicionar despesa na tabela",);
     console.log(e);
